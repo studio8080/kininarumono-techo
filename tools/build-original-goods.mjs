@@ -7,21 +7,28 @@ const data = JSON.parse(fs.readFileSync(path.join(repoRoot, 'data/original-goods
 const products = data.products;
 const featured = products.filter((product) => product.group === 'art');
 const creamSoda = products.find((product) => product.id === 'cream-soda');
+const thaiMilkTea = products.find((product) => product.id === 'thai-milk-tea');
 const productTypes = {
-  tshirt: { path: '/i/t-shirt/', label: 'Tシャツを見る' },
-  sticker: { path: '/i/sticker/', label: 'ステッカーを見る' }
+  tshirt: { path: '/i/t-shirt/', label: 'Tシャツを見る', english: 'Shop T-shirt' },
+  sticker: { path: '/i/sticker/', label: 'ステッカーを見る', english: 'Shop sticker' }
 };
 const esc = (v) => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const url = ORIGIN + '/original-goods';
 const title = '食べもののTシャツとステッカー｜オリジナルグッズ｜気になるモノ手帖';
 const desc = 'おでんの静物画、湯のみと茶葉、フォーと香草のアートTシャツ。クリームソーダや小籠包のデザインも、ここ企画のオリジナルグッズから選べます。';
-const assets = '<link rel="stylesheet" href="/css/original-goods.css?v=20261129"><script src="/js/original-goods.js?v=20261129" defer></script>';
+const assets = '<link rel="stylesheet" href="/css/original-goods.css?v=2026112902"><script src="/js/original-goods.js?v=20261129" defer></script>';
 const image = (p, eager = false) => '<img src="' + esc(p.image) + '" alt="' + esc(p.name + 'のデザイン原画') + '" width="' + p.width + '" height="' + p.height + '" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async">';
-const button = (p, kind, text) => '<a href="' + esc(p.links[kind]) + '" target="_blank" rel="noopener" data-rb-design="' + esc(p.id) + '" data-rb-name="' + esc(p.name) + '" data-rb-product="' + kind + '" aria-label="' + esc(p.name + 'の' + text + '（Redbubble・新しいタブ）') + '">' + text + ' ↗</a>';
+function button(p, kind, { label, english }) {
+  const link = '<a href="' + esc(p.links[kind]) + '" target="_blank" rel="noopener" data-rb-design="' + esc(p.id) + '" data-rb-name="' + esc(p.name) + '" data-rb-product="' + kind + '"';
+  if (p === thaiMilkTea) {
+    return link + ' class="goods-card__action--bilingual"><span>' + esc(label) + '</span><span lang="en">' + esc(english) + ' <span aria-hidden="true">↗</span></span><span class="sr-only">（Redbubble・新しいタブ）</span></a>';
+  }
+  return link + ' aria-label="' + esc(p.name + 'の' + label + '（Redbubble・新しいタブ）') + '">' + label + ' ↗</a>';
+}
 function actions(product) {
   return Object.entries(productTypes)
     .filter(([type]) => product.links[type])
-    .map(([type, { label }]) => button(product, type, label))
+    .map(([type, labels]) => button(product, type, labels))
     .join('');
 }
 const card = (p) => '<article class="goods-card" id="' + esc(p.id) + '" data-goods-group="' + esc(p.group) + '"><div class="goods-card__media">' + image(p) + '</div><div class="goods-card__body"><h2>' + esc(p.name) + '</h2><p class="goods-card__english" lang="en">' + esc(p.englishName) + '</p><p class="goods-card__desc">' + esc(p.description) + '</p><p class="goods-english" lang="en">' + esc(p.englishDescription) + '</p><p class="goods-card__placement">Tシャツ：' + esc(p.placement) + '</p><div class="goods-card__actions">' + actions(p) + '</div></div></article>';
@@ -46,7 +53,7 @@ const ld = {
 const vparam = cacheVersion();
 const pageHead = head({ title, desc, url, vparam, ld, ogImage: ORIGIN + '/images/original-goods-og-20261124.jpg', ogImageAlt: '食べもの・飲みものを描いたここ企画のオリジナルデザイン' }).replace('</head>', assets + '</head>');
 const html = [
-  '<!DOCTYPE html><html lang="ja">', pageHead, '<body>', header,
+  '<!DOCTYPE html><html lang="ja" class="goods-document">', pageHead, '<body>', header,
   '<main class="goods-page"><p class="goods-crumb"><a href="/">気になるモノ手帖</a> / オリジナルグッズ</p>',
   '<section class="goods-hero"><div><p class="goods-eyebrow">KOKOKIKAKU / ORIGINAL GOODS</p><h1>食卓を描いた<br>アートTシャツ。</h1><p class="goods-hero__lead">おでんの静物画、湯のみと茶葉、フォーと香草。版画や線画の風合いをいかした3柄に、喫茶店や屋台を描いたTシャツとステッカーも。</p><p class="goods-english" lang="en">Oden, tea and phở art tees, plus food-inspired T-shirts and stickers.</p></div><div class="goods-hero__art">' + image(featured[0], true) + image(creamSoda, true) + '</div></section>',
   '<div class="goods-disclosure"><strong>自社制作・販売商品のご紹介</strong>ここ企画が生成AIを活用して制作したオリジナルデザインです。購入先はRedbubbleです。掲載画像はデザイン原画で、商品上の配置・色・仕様は各商品ページで確認できます。</div>',
@@ -60,7 +67,7 @@ const html = [
 writeIfChanged(path.join(repoRoot, 'public/original-goods.html'), html);
 const teaser = [
   '<!-- ORIGINAL GOODS START -->',
-  '<section class="goods-teaser" aria-label="ここ企画のオリジナルグッズ"><div><span class="goods-teaser__label">自社商品 / KOKOKIKAKU ORIGINALS</span><h2>食卓を描いた<br>アートTシャツ。</h2><p>おでんの静物画、湯のみと茶葉、フォーと香草。3柄のアートTシャツを追加しました。</p><a class="goods-teaser__link" href="/original-goods" data-goods-open>オリジナルグッズを見る →</a></div><div class="goods-teaser__art">' + featured.map(p => image(p)).join('') + '</div></section>',
+  '<section class="goods-teaser" aria-label="ここ企画のオリジナルグッズ"><div><span class="goods-teaser__label">自社商品 / KOKOKIKAKU ORIGINALS</span><h2>食卓を描いた<br>アートTシャツ。</h2><p>おでんの静物画、湯のみと茶葉、フォーと香草。3柄のアートTシャツを追加しました。</p><a class="goods-teaser__link" href="/original-goods" data-goods-open>オリジナルグッズを見る →</a><a class="goods-teaser__direct-link" href="/original-goods#' + esc(thaiMilkTea.id) + '" data-goods-open>' + esc(thaiMilkTea.name) + 'を見る <span lang="en">Shop Thai Milk Tea</span> <span aria-hidden="true">→</span></a></div><div class="goods-teaser__art">' + featured.map(p => image(p)).join('') + '</div></section>',
   '<!-- ORIGINAL GOODS END -->'
 ].join('\n');
 const indexPath = path.join(repoRoot, 'public/index.html');

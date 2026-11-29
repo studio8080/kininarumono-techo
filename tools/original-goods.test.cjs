@@ -89,3 +89,21 @@ test('every catalog work has a readable image and only its enabled product links
   assert.ok(page.indexOf('自社制作・販売商品') < page.indexOf('data-rb-product='));
   assert.ok(!page.includes('"price"'));
 });
+
+test('the Thai Milk Tea deep link and bilingual purchase buttons use the catalog product', () => {
+  const home = fs.readFileSync(path.join(root, 'public/index.html'), 'utf8');
+  const page = fs.readFileSync(path.join(root, 'public/original-goods.html'), 'utf8');
+  assert.match(home, /href="\/original-goods#thai-milk-tea" data-goods-open>[^<]+<span lang="en">Shop Thai Milk Tea<\/span>/);
+  const cards = page.split('id="thai-milk-tea"');
+  assert.equal(cards.length, 2);
+  const card = cards[1].split('</article>')[0];
+  for (const [kind, english] of [['tshirt', 'Shop T-shirt'], ['sticker', 'Shop sticker']]) {
+    const link = card.split('data-rb-product="' + kind + '"')[1].split('</a>')[0];
+    assert.ok(link.includes('<span lang="en">' + english));
+    const f = fixture({ href: 'https://www.redbubble.com/i/' + (kind === 'tshirt' ? 't-shirt' : 'sticker') + '/Thai-Milk-Tea/186167995' });
+    f.click({ 'data-rb-design': 'thai-milk-tea', 'data-rb-product': kind });
+    assert.equal(f.calls[0][1], 'redbubble_click');
+    assert.equal(f.calls[0][2].item_id, 'thai-milk-tea');
+    assert.equal(f.calls[0][2].item_category, 'original_' + kind);
+  }
+});

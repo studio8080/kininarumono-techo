@@ -1,3 +1,4 @@
+html.goods-document{scroll-behavior:auto}
 .goods-page,.goods-teaser{--goods-accent:#b42820;--goods-soft:#f7e9df}
 .goods-page{max-width:1160px;margin:0 auto;padding:48px 24px 80px}
 .goods-crumb{font-size:13px;color:var(--ink-2);margin:0 0 36px}
@@ -29,6 +30,9 @@
 .goods-card__actions a,.goods-teaser__link{display:flex;align-items:center;justify-content:center;padding:13px 10px;border:2px solid var(--ink);border-radius:999px;font:700 14px var(--jp);color:white;background:var(--ink);text-decoration:none;text-align:center}
 .goods-card__actions a[data-rb-product="sticker"]{background:var(--paper-2);color:var(--ink)}
 .goods-card__actions a:only-child{grid-column:1/-1}
+.goods-card__actions .goods-card__action--bilingual{flex-direction:column;gap:3px;line-height:1.35}
+.goods-card__action--bilingual [lang="en"]{font:600 12px/1.35 var(--latin)}
+.goods-card__action--bilingual .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .goods-card__actions a:hover,.goods-teaser__link:hover{transform:translateY(-2px)}
 .goods-purchase-note{font-size:13px;line-height:1.8;color:var(--ink-2);margin:28px 0}
 .goods-guide{margin-top:48px;border-top:2px solid var(--ink);padding-top:24px}
@@ -40,6 +44,8 @@
 .goods-teaser p{line-height:1.85;color:var(--ink-2);margin:0 0 18px}
 .goods-teaser__label{font:700 12px var(--jp);color:var(--goods-accent)}
 .goods-teaser__link{display:inline-flex;padding:12px 20px}
+.goods-teaser__direct-link{display:block;width:fit-content;margin-top:12px;color:var(--ink);font-size:14px;font-weight:700;line-height:1.6;text-underline-offset:4px}
+.goods-teaser__direct-link [lang="en"]{font-family:var(--latin);white-space:nowrap}
 .goods-teaser__art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .goods-teaser__art img{width:100%;height:170px;object-fit:contain;display:block}
 .goods-page a:focus-visible,.goods-page button:focus-visible,.goods-teaser a:focus-visible{outline:3px solid #003eba;outline-offset:5px}

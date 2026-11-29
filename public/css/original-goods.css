@@ -27,7 +27,8 @@
 .goods-card__placement{font-size:12px;color:var(--ink-2);margin:0 0 20px}
 .goods-card__actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:auto}
 .goods-card__actions a,.goods-teaser__link{display:flex;align-items:center;justify-content:center;padding:13px 10px;border:2px solid var(--ink);border-radius:999px;font:700 14px var(--jp);color:white;background:var(--ink);text-decoration:none;text-align:center}
-.goods-card__actions a:last-child{background:var(--paper-2);color:var(--ink)}
+.goods-card__actions a[data-rb-product="sticker"]{background:var(--paper-2);color:var(--ink)}
+.goods-card__actions a:only-child{grid-column:1/-1}
 .goods-card__actions a:hover,.goods-teaser__link:hover{transform:translateY(-2px)}
 .goods-purchase-note{font-size:13px;line-height:1.8;color:var(--ink-2);margin:28px 0}
 .goods-guide{margin-top:48px;border-top:2px solid var(--ink);padding-top:24px}

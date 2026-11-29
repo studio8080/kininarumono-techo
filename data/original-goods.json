@@ -1,6 +1,60 @@
 {
-  "updatedOn": "2026-11-24",
+  "updatedOn": "2026-11-29",
   "products": [
+    {
+      "id": "oden-still-life",
+      "workId": "185980996",
+      "name": "おでんの静物画",
+      "englishName": "Oden Still Life — Japanese Comfort Food",
+      "description": "だいこん、卵、こんにゃくを、版画風の陰影で描いたおでん。チャコールの生地に合わせた一枚。",
+      "englishDescription": "Three oden staples in a print-inspired still life, shown on Charcoal Heather.",
+      "placement": "前面中央の大きめプリント",
+      "group": "art",
+      "image": "/images/original-goods/oden-still-life-v1.webp",
+      "width": 900,
+      "height": 900,
+      "workUrl": "https://www.redbubble.com/shop/ap/185980996",
+      "links": {
+        "tshirt": "https://www.redbubble.com/i/t-shirt/Oden-Still-Life-Japanese-Comfort-Food-by-KokoKikaku/185980996/z5wf"
+      },
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "id": "tea-study",
+      "workId": "185980717",
+      "name": "湯のみと茶葉",
+      "englishName": "Tea Study — Japanese Teacup Print",
+      "description": "墨色の湯のみ、オリーブ色の茶葉、ひと文字の「茶」。生成りの生地になじむ落ち着いた配色。",
+      "englishDescription": "A teacup, tea leaves and the character for tea, in charcoal and muted olive.",
+      "placement": "前面中央のプリント",
+      "group": "art",
+      "image": "/images/original-goods/tea-study-v1.webp",
+      "width": 900,
+      "height": 900,
+      "workUrl": "https://www.redbubble.com/shop/ap/185980717",
+      "links": {
+        "tshirt": "https://www.redbubble.com/i/t-shirt/Tea-Study-Japanese-Teacup-Print-by-KokoKikaku/185980717/z5wf"
+      },
+      "verifiedOn": "2026-11-29"
+    },
+    {
+      "id": "pho-herb-study",
+      "workId": "185981350",
+      "name": "フォーと香草",
+      "englishName": "Pho Herb Study — Vietnamese Noodle Bowl",
+      "description": "箸で持ち上げた米麺と香草を、藍とオリーブの線で。生成りのTシャツの前面に。",
+      "englishDescription": "A bowl of phở with lifted rice noodles, chopsticks and herbs in soft indigo and muted olive.",
+      "placement": "前面のプリント",
+      "group": "art",
+      "image": "/images/original-goods/pho-herb-study-v1.webp",
+      "width": 900,
+      "height": 900,
+      "workUrl": "https://www.redbubble.com/shop/ap/185981350",
+      "links": {
+        "tshirt": "https://www.redbubble.com/i/t-shirt/Pho-Herb-Study-Vietnamese-Noodle-Bowl-by-KokoKikaku/185981350/z5wf"
+      },
+      "verifiedOn": "2026-11-29"
+    },
     {
       "id": "cream-soda",
       "workId": "185809552",

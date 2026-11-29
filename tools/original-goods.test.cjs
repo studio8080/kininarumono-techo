@@ -63,19 +63,28 @@ test('home entry is distinguishable from a product destination', () => {
   assert.equal(f.calls[0][2].placement, 'home');
 });
 
-test('every catalog work has two real destinations and a readable image', () => {
+test('every catalog work has a readable image and only its enabled product links', () => {
   const { products } = JSON.parse(fs.readFileSync(path.join(root, 'data/original-goods.json')));
   const page = fs.readFileSync(path.join(root, 'public/original-goods.html'), 'utf8');
-  assert.equal(products.length, 8); assert.equal(new Set(products.map(p => p.id)).size, 8);
-  assert.equal((page.match(/data-rb-product=/g) || []).length, 16);
+  assert.equal(products.length, 11);
+  assert.equal(new Set(products.map(p => p.id)).size, 11);
+  assert.equal((page.match(/data-rb-product=/g) || []).length, 19);
+  assert.deepEqual(products.filter(p => p.group === 'art').map(p => p.id), [
+    'oden-still-life', 'tea-study', 'pho-herb-study'
+  ]);
   for (const p of products) {
     assert.ok(fs.existsSync(path.join(root, 'public', p.image)));
-    for (const kind of ['tshirt', 'sticker']) {
-      const u = new URL(p.links[kind]);
-      assert.equal(u.hostname, 'www.redbubble.com'); assert.equal(u.protocol, 'https:');
+    const kinds = p.group === 'art' ? ['tshirt'] : ['tshirt', 'sticker'];
+    assert.deepEqual(Object.keys(p.links), kinds);
+    const card = page.split('id="' + p.id + '"')[1].split('</article>')[0];
+    assert.deepEqual([...card.matchAll(/data-rb-product="([^"]*)"/g)].map(match => match[1]), kinds);
+    for (const [kind, destination] of Object.entries(p.links)) {
+      const u = new URL(destination);
+      assert.equal(u.origin, 'https://www.redbubble.com');
+      assert.ok(u.pathname.startsWith(kind === 'tshirt' ? '/i/t-shirt/' : '/i/sticker/'));
       assert.ok(u.pathname.includes('/' + p.workId + '/'));
+      assert.ok(card.includes('href="' + destination + '"'));
     }
-    assert.ok(page.includes('id="' + p.id + '"'));
   }
   assert.ok(page.indexOf('自社制作・販売商品') < page.indexOf('data-rb-product='));
   assert.ok(!page.includes('"price"'));

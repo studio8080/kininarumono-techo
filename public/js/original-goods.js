@@ -45,7 +45,7 @@
   filters.forEach(function (button) {
     button.addEventListener('click', function () {
       var value = button.getAttribute('data-goods-filter');
-      if (!['all', 'japan', 'asia'].includes(value)) return;
+      if (!['all', 'art', 'japan', 'asia'].includes(value)) return;
       filters.forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });
       var visible = 0;
       cards.forEach(function (card) {

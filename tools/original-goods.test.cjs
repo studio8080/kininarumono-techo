@@ -66,9 +66,9 @@ test('home entry is distinguishable from a product destination', () => {
 test('every catalog work has a readable image and only its enabled product links', () => {
   const { products } = JSON.parse(fs.readFileSync(path.join(root, 'data/original-goods.json')));
   const page = fs.readFileSync(path.join(root, 'public/original-goods.html'), 'utf8');
-  assert.equal(products.length, 11);
-  assert.equal(new Set(products.map(p => p.id)).size, 11);
-  assert.equal((page.match(/data-rb-product=/g) || []).length, 19);
+  assert.equal(products.length, 12);
+  assert.equal(new Set(products.map(p => p.id)).size, 12);
+  assert.equal((page.match(/data-rb-product=/g) || []).length, 21);
   assert.deepEqual(products.filter(p => p.group === 'art').map(p => p.id), [
     'oden-still-life', 'tea-study', 'pho-herb-study'
   ]);

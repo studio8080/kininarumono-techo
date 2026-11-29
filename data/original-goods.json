@@ -206,6 +206,25 @@
         "sticker": "https://www.redbubble.com/i/sticker/Tteokbokki-Street-Food-Menu-Sign-by-KokoKikaku/185978460/7sgk"
       },
       "verifiedOn": "2026-11-24"
+    },
+    {
+      "id": "thai-milk-tea",
+      "workId": "186167995",
+      "name": "タイミルクティー",
+      "englishName": "Thai Milk Tea — Swirling Milk & Tilted Type",
+      "description": "鮮やかなオレンジのタイミルクティーに、ひとすじのミルク。氷とストローを添え、クリーム色の文字を斜めに配しました。",
+      "englishDescription": "Bright orange Thai milk tea with a swirl of milk, ice, and bold cream lettering.",
+      "placement": "前面プリント",
+      "group": "asia",
+      "image": "/images/original-goods/thai-milk-tea-v1.webp",
+      "width": 900,
+      "height": 900,
+      "workUrl": "https://www.redbubble.com/shop/ap/186167995",
+      "links": {
+        "tshirt": "https://www.redbubble.com/i/t-shirt/Thai-Milk-Tea-Swirling-Milk-and-Tilted-Type-by-KokoKikaku/186167995/z5wf",
+        "sticker": "https://www.redbubble.com/i/sticker/Thai-Milk-Tea-Swirling-Milk-and-Tilted-Type-by-KokoKikaku/186167995/7sgk"
+      },
+      "verifiedOn": "2026-11-29"
     }
   ]
 }

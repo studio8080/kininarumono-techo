@@ -16,14 +16,11 @@ const esc = (v) => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;').re
 const url = ORIGIN + '/original-goods';
 const title = '食べもののTシャツとステッカー｜オリジナルグッズ｜気になるモノ手帖';
 const desc = 'おでんの静物画、湯のみと茶葉、フォーと香草のアートTシャツ。クリームソーダや小籠包のデザインも、ここ企画のオリジナルグッズから選べます。';
-const assets = '<link rel="stylesheet" href="/css/original-goods.css?v=2026112902"><script src="/js/original-goods.js?v=20261129" defer></script>';
+const assets = '<link rel="stylesheet" href="/css/original-goods.css?v=20261202"><script src="/js/original-goods.js?v=20261202" defer></script>';
 const image = (p, eager = false) => '<img src="' + esc(p.image) + '" alt="' + esc(p.name + 'のデザイン原画') + '" width="' + p.width + '" height="' + p.height + '" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async">';
 function button(p, kind, { label, english }) {
   const link = '<a href="' + esc(p.links[kind]) + '" target="_blank" rel="noopener" data-rb-design="' + esc(p.id) + '" data-rb-name="' + esc(p.name) + '" data-rb-product="' + kind + '"';
-  if (p === thaiMilkTea) {
-    return link + ' class="goods-card__action--bilingual"><span>' + esc(label) + '</span><span lang="en">' + esc(english) + ' <span aria-hidden="true">↗</span></span><span class="sr-only">（Redbubble・新しいタブ）</span></a>';
-  }
-  return link + ' aria-label="' + esc(p.name + 'の' + label + '（Redbubble・新しいタブ）') + '">' + label + ' ↗</a>';
+  return link + ' class="goods-card__action--bilingual"><span class="sr-only">' + esc(p.name) + 'の</span><span>' + esc(label) + '</span><span lang="en">' + esc(english) + ' <span aria-hidden="true">↗</span></span><span class="sr-only">（Redbubble・新しいタブ）</span></a>';
 }
 function actions(product) {
   return Object.entries(productTypes)
@@ -57,7 +54,7 @@ const html = [
   '<main class="goods-page"><p class="goods-crumb"><a href="/">気になるモノ手帖</a> / オリジナルグッズ</p>',
   '<section class="goods-hero"><div><p class="goods-eyebrow">KOKOKIKAKU / ORIGINAL GOODS</p><h1>食卓を描いた<br>アートTシャツ。</h1><p class="goods-hero__lead">おでんの静物画、湯のみと茶葉、フォーと香草。版画や線画の風合いをいかした3柄に、喫茶店や屋台を描いたTシャツとステッカーも。</p><p class="goods-english" lang="en">Oden, tea and phở art tees, plus food-inspired T-shirts and stickers.</p></div><div class="goods-hero__art">' + image(featured[0], true) + image(creamSoda, true) + '</div></section>',
   '<div class="goods-disclosure"><strong>自社制作・販売商品のご紹介</strong>ここ企画が生成AIを活用して制作したオリジナルデザインです。購入先はRedbubbleです。掲載画像はデザイン原画で、商品上の配置・色・仕様は各商品ページで確認できます。</div>',
-  '<div class="goods-filters" aria-label="デザインを絞り込む"><button type="button" data-goods-filter="all" aria-pressed="true">すべて</button><button type="button" data-goods-filter="art" aria-pressed="false">アートTシャツ</button><button type="button" data-goods-filter="japan" aria-pressed="false">喫茶と食卓</button><button type="button" data-goods-filter="asia" aria-pressed="false">アジアのひと皿</button></div>',
+  '<div class="goods-filters" role="group" aria-label="デザインを絞り込む"><button type="button" data-goods-filter="all" aria-pressed="true">すべて</button><button type="button" data-goods-filter="sticker" aria-pressed="false">ステッカーあり <span lang="en">Stickers</span></button><button type="button" data-goods-filter="art" aria-pressed="false">アートTシャツ</button><button type="button" data-goods-filter="japan" aria-pressed="false">喫茶と食卓</button><button type="button" data-goods-filter="asia" aria-pressed="false">アジアのひと皿</button></div>',
   '<p class="goods-count" data-goods-count role="status" aria-live="polite">' + products.length + '作品を表示</p><div class="goods-grid">',
   products.map(card).join('\n'), '</div>',
   '<p class="goods-purchase-note">各ボタンはRedbubbleの商品ページを新しいタブで開きます。価格・在庫・サイズ・送料・配送予定は、移動先でご確認ください。</p>',

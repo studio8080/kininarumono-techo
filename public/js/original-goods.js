@@ -45,11 +45,14 @@
   filters.forEach(function (button) {
     button.addEventListener('click', function () {
       var value = button.getAttribute('data-goods-filter');
-      if (!['all', 'art', 'japan', 'asia'].includes(value)) return;
+      if (!['all', 'sticker', 'art', 'japan', 'asia'].includes(value)) return;
       filters.forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });
       var visible = 0;
       cards.forEach(function (card) {
-        card.hidden = value !== 'all' && card.getAttribute('data-goods-group') !== value;
+        var matches = value === 'sticker'
+          ? card.querySelector('a[data-rb-product="sticker"]') !== null
+          : value === 'all' || card.getAttribute('data-goods-group') === value;
+        card.hidden = !matches;
         if (!card.hidden) visible++;
       });
       if (count) count.textContent = visible + '作品を表示';
